@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BELINI INFORMÁTICA - Soluções em Tecnologia</title>
+    <!-- Ícones de Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicons/site.webmanifest" />
+    <meta name="description" content="Belini Informática - Conserto, Manutenção e Venda de Eletrônicos e Impressoras." />
+
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200..900;1,200..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Estilos CSS de Terceiros (Vendors) -->
+    <link rel="stylesheet" href="shared/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="shared/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="shared/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="shared/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="shared/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="shared/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="shared/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="shared/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="shared/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="shared/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="shared/vendors/jetly-icons/style.css">
+    <link rel="stylesheet" href="shared/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="shared/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="shared/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="shared/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="shared/vendors/bxslider/jquery.bxslider.css" />
+    <link rel="stylesheet" href="shared/vendors/bootstrap-select/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="shared/vendors/vegas/vegas.min.css" />
+    <link rel="stylesheet" href="shared/vendors/jquery-ui/jquery-ui.css" />
+    <link rel="stylesheet" href="shared/vendors/timepicker/timePicker.css" />
+    <link rel="stylesheet" href="shared/vendors/nice-select/nice-select.css" />
+
+    <!-- Sistema de Design Compartilhado e Temas CSS -->
+    <link rel="stylesheet" href="shared/css/fixnix.css" />
+    <link rel="stylesheet" href="shared/css/fixnix-responsive.css" />
+    <link rel="stylesheet" href="shared/css/fixnix-dark.css" />
+
+    <!-- Mapeamento Nativo W3C (Import Maps) para Módulos ES -->
+    <script type="importmap">
+    {
+        "imports": {
+            "@shared/shell": "./shared/js/shell-core.js",
+            "@mfe/header": "./mfe/mfe-header/header.component.js",
+            "@mfe/hero": "./mfe/mfe-hero/hero.component.js",
+            "@mfe/about": "./mfe/mfe-about/about.component.js",
+            "@mfe/services": "./mfe/mfe-services/services.component.js",
+            "@mfe/contact": "./mfe/mfe-contact/contact.component.js",
+            "@mfe/footer": "./mfe/mfe-footer/footer.component.js"
+        }
+    }
+    </script>
+</head>
+
+<body class="custom-cursor">
+
+    <!-- Cursor Personalizado -->
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+    <!-- Precarregador (Preloader) -->
+    <div class="preloader">
+        <div class="preloader__image"></div>
+    </div>
+
+    <!-- Container Host Principal de Micro Frontends -->
+    <div class="page-wrapper">
+        <!-- Micro Frontend do Cabeçalho -->
+        <mfe-header></mfe-header>
+
+        <!-- Conteúdo Principal Semântico -->
+        <main id="main-content">
+            <!-- Micro Frontend do Carrossel Hero -->
+            <mfe-hero></mfe-hero>
+
+            <!-- Micro Frontend Sobre Nós -->
+            <mfe-about></mfe-about>
+
+            <!-- Micro Frontend de Serviços e FAQ -->
+            <mfe-services></mfe-services>
+
+            <!-- Micro Frontend de Contato -->
+            <mfe-contact></mfe-contact>
+        </main>
+
+        <!-- Micro Frontend do Rodapé -->
+        <mfe-footer></mfe-footer>
+    </div>
+
+    <!-- Popups de Busca e Navegação Mobile -->
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+            <div class="logo-box">
+                <a href="index.html" aria-label="Belini Informática Logo"><img src="assets/images/resources/logo-1.png" width="143" alt="Belini Informática" /></a>
+            </div>
+            <div class="mobile-nav__container"></div>
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="fa fa-envelope"></i>
+                    <a href="mailto:techbelini@gmail.com">techbelini@gmail.com</a>
+                </li>
+                <li>
+                    <i class="fa fa-phone-alt"></i>
+                    <a href="tel:+5575983582791">+55 (75)-98358-2791</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Botão de Voltar ao Topo -->
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top" aria-label="Voltar ao topo"><i class="icon-right-arrow"></i></a>
+
+    <!-- Carregador dos Módulos ES de Micro Frontends via Import Maps -->
+    <script type="module">
+        import '@shared/shell';
+        import '@mfe/header';
+        import '@mfe/hero';
+        import '@mfe/about';
+        import '@mfe/services';
+        import '@mfe/contact';
+        import '@mfe/footer';
+    </script>
+
+    <!-- Scripts de Terceiros Compartilhados -->
+    <script src="shared/vendors/jquery/jquery-3.6.0.min.js"></script>
+    <script src="shared/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="shared/vendors/jarallax/jarallax.min.js"></script>
+    <script src="shared/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="shared/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="shared/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="shared/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="shared/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="shared/vendors/nouislider/nouislider.min.js"></script>
+    <script src="shared/vendors/odometer/odometer.min.js"></script>
+    <script src="shared/vendors/swiper/swiper.min.js"></script>
+    <script src="shared/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="shared/vendors/wnumb/wNumb.min.js"></script>
+    <script src="shared/vendors/wow/wow.js"></script>
+    <script src="shared/vendors/isotope/isotope.js"></script>
+    <script src="shared/vendors/countdown/countdown.min.js"></script>
+    <script src="shared/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="shared/vendors/bxslider/jquery.bxslider.min.js"></script>
+    <script src="shared/vendors/bootstrap-select/js/bootstrap-select.min.js"></script>
+    <script src="shared/vendors/vegas/vegas.min.js"></script>
+    <script src="shared/vendors/jquery-ui/jquery-ui.js"></script>
+    <script src="shared/vendors/timepicker/timePicker.js"></script>
+    <script src="shared/vendors/circleType/jquery.circleType.js"></script>
+    <script src="shared/vendors/circleType/jquery.lettering.min.js"></script>
+    <script src="shared/vendors/nice-select/jquery.nice-select.min.js"></script>
+
+    <!-- Lógica Principal do Tema (JS) -->
+    <script src="shared/js/fixnix.js"></script>
+</body>
+
+</html>

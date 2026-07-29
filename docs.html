@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentação - Belini Informática MFE Hub</title>
+    <!-- Estilos CSS do Hub de Documentação -->
+    <link rel="stylesheet" href="shared/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="shared/css/fixnix.css" />
+    <link rel="stylesheet" href="shared/css/fixnix-dark.css" />
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            background-color: #1a1c23;
+            color: #fff;
+            font-family: 'Nunito Sans', sans-serif;
+        }
+        .docs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #111318;
+            border-bottom: 1px solid #2d323f;
+        }
+        .docs-frame {
+            width: 100%;
+            height: calc(100vh - 70px);
+            border: none;
+        }
+        .docs-container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-y: auto;
+            height: calc(100vh - 70px);
+        }
+        .nav-pills .nav-link {
+            color: #ccc;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #ff5e14;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Topo Integrado do Hub de Documentação -->
+    <div class="docs-header">
+        <div class="d-flex align-items-center gap-3">
+            <h4 class="m-0 me-3" style="color: #ff5e14; font-weight: 700;">BELINI INFORMÁTICA - Hub de Documentação</h4>
+            <ul class="nav nav-pills" id="docTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide" type="button" role="tab">📘 Guia de Edição (Personalização)</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="theme-tab" data-bs-toggle="tab" data-bs-target="#theme" type="button" role="tab">⚙️ Documentação Técnica do Tema</button>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="fa fa-arrow-left"></i> Voltar ao Site</a>
+        </div>
+    </div>
+
+    <!-- Conteúdo das Abas -->
+    <div class="tab-content" id="docTabsContent">
+        <!-- Aba 1: Guia Passo a Passo de Personalização -->
+        <div class="tab-pane fade show active" id="guide" role="tabpanel">
+            <div class="docs-container">
+                <h1 style="color: #ff5e14; font-weight: 800;">📘 Guia Completo de Personalização</h1>
+                <p class="lead text-light">Aprenda a alterar textos, imagens, telefones, e-mails e ícones do seu projeto facilmente.</p>
+                <hr style="border-color: #333;">
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="p-4 rounded" style="background: #222630; border: 1px solid #333745;">
+                            <h3 style="color: #ff5e14;">📞 Como Alterar Telefones e E-mail</h3>
+                            <ul>
+                                <li><strong>Topo (Header)</strong>: Edite <code style="color: #ffaa00;">mfe/mfe-header/header.component.js</code></li>
+                                <li><strong>Rodapé (Footer)</strong>: Edite <code style="color: #ffaa00;">mfe/mfe-footer/footer.component.js</code></li>
+                                <li><strong>Menu Mobile</strong>: Edite <code style="color: #ffaa00;">index.html</code> (linhas 93-105)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded" style="background: #222630; border: 1px solid #333745;">
+                            <h3 style="color: #ff5e14;">✍️ Como Alterar Textos e Títulos</h3>
+                            <ul>
+                                <li><strong>Carrossel Hero</strong>: Edite <code style="color: #ffaa00;">mfe/mfe-hero/hero.component.js</code></li>
+                                <li><strong>Sobre Nós & Lema</strong>: Edite <code style="color: #ffaa00;">mfe/mfe-about/about.component.js</code></li>
+                                <li><strong>Serviços & FAQ</strong>: Edite <code style="color: #ffaa00;">mfe/mfe-services/services.component.js</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="p-4 rounded" style="background: #222630; border: 1px solid #333745;">
+                            <h3 style="color: #ff5e14;">🖼️ Tabela de Troca de Imagens</h3>
+                            <table class="table table-dark table-striped mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Caminho da Imagem</th>
+                                        <th>Onde Alterar no Código</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Logo Principal</td>
+                                        <td><code>assets/images/resources/logo-1.png</code></td>
+                                        <td><code>mfe/mfe-header/header.component.js</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Logo do Rodapé</td>
+                                        <td><code>assets/images/resources/footer-logo.png</code></td>
+                                        <td><code>mfe/mfe-footer/footer.component.js</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fotos do Carrossel Hero</td>
+                                        <td><code>assets/images/backgrounds/main-slider-1-1.jpg</code> (1, 2 e 3)</td>
+                                        <td><code>mfe/mfe-hero/hero.component.js</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Foto "Sobre Nós"</td>
+                                        <td><code>assets/images/resources/about-1-1.jpg</code></td>
+                                        <td><code>mfe/mfe-about/about.component.js</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fotos dos Serviços</td>
+                                        <td><code>assets/images/services/services-1-1.jpg</code> (1, 2 e 3)</td>
+                                        <td><code>mfe/mfe-services/services.component.js</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="text-muted">Consulte também o arquivo <code style="color: #ffaa00;">DOCUMENTACAO.md</code> na raiz do projeto para o manual em texto completo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba 2: Documentação Técnica do Tema -->
+        <div class="tab-pane fade" id="theme" role="tabpanel">
+            <iframe src="mfe/mfe-docs/index.html" class="docs-frame" title="Micro Frontend de Documentação Técnica"></iframe>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS para funcionamento das abas -->
+    <script src="shared/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
