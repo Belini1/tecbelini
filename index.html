@@ -1,166 +1,191 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BELINI INFORMÁTICA - Soluções em Tecnologia</title>
-    <!-- Ícones de Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
-    <link rel="manifest" href="assets/images/favicons/site.webmanifest" />
-    <meta name="description" content="Belini Informática - Conserto, Manutenção e Venda de Eletrônicos e Impressoras." />
-
-    <!-- Fontes do Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200..900;1,200..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <!-- Estilos CSS de Terceiros (Vendors) -->
-    <link rel="stylesheet" href="shared/vendors/bootstrap/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="shared/vendors/animate/animate.min.css" />
-    <link rel="stylesheet" href="shared/vendors/animate/custom-animate.css" />
-    <link rel="stylesheet" href="shared/vendors/fontawesome/css/all.min.css" />
-    <link rel="stylesheet" href="shared/vendors/jarallax/jarallax.css" />
-    <link rel="stylesheet" href="shared/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
-    <link rel="stylesheet" href="shared/vendors/nouislider/nouislider.min.css" />
-    <link rel="stylesheet" href="shared/vendors/nouislider/nouislider.pips.css" />
-    <link rel="stylesheet" href="shared/vendors/odometer/odometer.min.css" />
-    <link rel="stylesheet" href="shared/vendors/swiper/swiper.min.css" />
-    <link rel="stylesheet" href="shared/vendors/jetly-icons/style.css">
-    <link rel="stylesheet" href="shared/vendors/tiny-slider/tiny-slider.min.css" />
-    <link rel="stylesheet" href="shared/vendors/reey-font/stylesheet.css" />
-    <link rel="stylesheet" href="shared/vendors/owl-carousel/owl.carousel.min.css" />
-    <link rel="stylesheet" href="shared/vendors/owl-carousel/owl.theme.default.min.css" />
-    <link rel="stylesheet" href="shared/vendors/bxslider/jquery.bxslider.css" />
-    <link rel="stylesheet" href="shared/vendors/bootstrap-select/css/bootstrap-select.min.css" />
-    <link rel="stylesheet" href="shared/vendors/vegas/vegas.min.css" />
-    <link rel="stylesheet" href="shared/vendors/jquery-ui/jquery-ui.css" />
-    <link rel="stylesheet" href="shared/vendors/timepicker/timePicker.css" />
-    <link rel="stylesheet" href="shared/vendors/nice-select/nice-select.css" />
-
-    <!-- Sistema de Design Compartilhado e Temas CSS -->
-    <link rel="stylesheet" href="shared/css/fixnix.css" />
-    <link rel="stylesheet" href="shared/css/fixnix-responsive.css" />
-    <link rel="stylesheet" href="shared/css/fixnix-dark.css" />
-
-    <!-- Mapeamento Nativo W3C (Import Maps) para Módulos ES -->
-    <script type="importmap">
-    {
-        "imports": {
-            "@shared/shell": "./shared/js/shell-core.js",
-            "@mfe/header": "./mfe/mfe-header/header.component.js",
-            "@mfe/hero": "./mfe/mfe-hero/hero.component.js",
-            "@mfe/about": "./mfe/mfe-about/about.component.js",
-            "@mfe/services": "./mfe/mfe-services/services.component.js",
-            "@mfe/contact": "./mfe/mfe-contact/contact.component.js",
-            "@mfe/footer": "./mfe/mfe-footer/footer.component.js"
-        }
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belini Informática | Suporte, redes e infraestrutura de TI em Ubaíra</title>
+<meta name="description" content="Suporte remoto e presencial em Ubaíra, redes corporativas, manutenção especializada, contratos B2B e fornecimento para órgãos públicos.">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script src="tutorials.js" defer></script>
+<script src="cursor.js" defer></script>
 </head>
-
-<body class="custom-cursor">
-
-    <!-- Cursor Personalizado -->
-    <div class="custom-cursor__cursor"></div>
-    <div class="custom-cursor__cursor-two"></div>
-
-    <!-- Precarregador (Preloader) -->
-    <div class="preloader">
-        <div class="preloader__image"></div>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio"><strong>Belini</strong><span>Informática</span></a>
+    <button class="menu" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+    <nav id="navegacao" aria-label="Menu principal">
+      <a href="#solucoes">Soluções</a><a href="#remoto">Acesso remoto</a><a href="#projetos">Projetos</a><a href="#empresa">Empresa</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="button header-cta" href="#briefing">Solicitar atendimento</a>
+  </div>
+</header>
+<main id="inicio" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <p class="index"><span>00</span> Ubaíra · Vale do Jiquiriçá</p>
+      <h1 id="hero-title">Suporte técnico e infraestrutura de TI em Ubaíra.</h1>
+      <p>Atendimento remoto, presencial e em campo para empresas, escolas e órgãos públicos.</p>
+      <div class="actions"><a class="button" href="#briefing">Solicitar atendimento</a><a class="button secondary" href="#remoto">Já estou em atendimento</a></div>
     </div>
+  </section>
 
-    <!-- Container Host Principal de Micro Frontends -->
-    <div class="page-wrapper">
-        <!-- Micro Frontend do Cabeçalho -->
-        <mfe-header></mfe-header>
+  <section class="section wrap manifesto" id="manifesto">
+    <div><p class="index"><span>01</span> Manifesto</p><h2>Continuidade para quem depende da TI.</h2></div>
+    <p>Um computador indisponível, uma rede instável ou uma impressora parada afetam o trabalho da equipe. Priorizamos os serviços conforme o impacto na operação.</p>
+  </section>
 
-        <!-- Conteúdo Principal Semântico -->
-        <main id="main-content">
-            <!-- Micro Frontend do Carrossel Hero -->
-            <mfe-hero></mfe-hero>
-
-            <!-- Micro Frontend Sobre Nós -->
-            <mfe-about></mfe-about>
-
-            <!-- Micro Frontend de Serviços e FAQ -->
-            <mfe-services></mfe-services>
-
-            <!-- Micro Frontend de Contato -->
-            <mfe-contact></mfe-contact>
-        </main>
-
-        <!-- Micro Frontend do Rodapé -->
-        <mfe-footer></mfe-footer>
+  <section class="section soft" id="solucoes"><div class="wrap">
+    <p class="index"><span>02</span> Soluções</p>
+    <h2>Serviços de TI e impressão</h2>
+    <section class="remote" id="remoto" aria-labelledby="remote-title">
+      <h3 id="remote-title">Acesso remoto</h3><p>Solicite atendimento pelo WhatsApp. Quando o técnico orientar, abra a ferramenta indicada abaixo.</p>
+      <div class="two remote-tools">
+        <article><h4>RustDesk</h4><a class="button" href="https://rustdesk.com/" target="_blank" rel="noopener">Baixar RustDesk</a><details class="tutorial" data-video="PrnzIpKP0rU" data-start="60"><summary>Se não conseguiu baixar, clica aqui que te mostro como</summary><div class="player"></div><a href="https://www.youtube.com/watch?v=PrnzIpKP0rU&amp;t=60s" target="_blank" rel="noopener">Assistir no YouTube</a></details></article>
+        <article><h4>Chrome Remote Desktop</h4><a class="button" href="https://remotedesktop.google.com/support" target="_blank" rel="noopener">Abrir suporte do Chrome</a><details class="tutorial" data-video="PZ927Q7FSVo" data-start="0"><summary>Se não conseguiu baixar, clica aqui que te mostro como</summary><div class="player"></div><a href="https://www.youtube.com/watch?v=PZ927Q7FSVo" target="_blank" rel="noopener">Assistir no YouTube</a></details></article>
+      </div>
+    </section>
+    <div class="two solution-grid">
+      <article>
+        <h3>Manutenção e suporte técnico</h3>
+        <p>Diagnóstico e reparo de desktops, notebooks e impressoras corporativas. Recarga e manutenção de toners HP e Brother e refis de tinta.</p>
+        <details><summary>Serviços para Epson EcoTank</summary>
+          <ul>
+            <li>Troca de esponjas ou almofadas de tinta e reset de contadores.</li>
+            <li>Troca do kit de cabos do carro de impressão e da cabeça de impressão.</li>
+            <li>Higienização, lubrificação de engrenagens e atualização de firmware.</li>
+          </ul>
+        </details>
+      </article>
+      <article>
+        <h3>Contratos B2B e fornecimento B2G</h3>
+        <p>Suporte mensal ou avulso e fornecimento para empresas, escritórios e órgãos públicos, incluindo escolas rurais. Emissão de NFS-e e histórico de atestados de capacidade técnica.</p>
+      </article>
+      <article>
+        <h3>Redes, conectividade e infraestrutura</h3>
+        <p>Projetos de conectividade, redes estruturadas e configuração e manutenção de equipamentos de rede. Atendimento em campo com logística de rotas regionais.</p>
+      </article>
+      <article>
+        <h3>Impressão profissional sob demanda</h3>
+        <p>Impressão sob demanda de materiais gráficos e técnicos em papel couchê, com capas e miolos em gramaturas especiais.</p>
+      </article>
     </div>
+  </div></section>
 
-    <!-- Popups de Busca e Navegação Mobile -->
-    <div class="mobile-nav__wrapper">
-        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
-        <div class="mobile-nav__content">
-            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
-            <div class="logo-box">
-                <a href="index.html" aria-label="Belini Informática Logo"><img src="assets/images/resources/logo-1.png" width="143" alt="Belini Informática" /></a>
-            </div>
-            <div class="mobile-nav__container"></div>
-            <ul class="mobile-nav__contact list-unstyled">
-                <li>
-                    <i class="fa fa-envelope"></i>
-                    <a href="mailto:techbelini@gmail.com">techbelini@gmail.com</a>
-                </li>
-                <li>
-                    <i class="fa fa-phone-alt"></i>
-                    <a href="tel:+5575983582791">+55 (75)-98358-2791</a>
-                </li>
-            </ul>
-        </div>
+  <section class="section dark" id="projetos"><div class="wrap">
+    <p class="index"><span>03</span> Projetos e entregas</p><h2>Trabalhos realizados</h2>
+    <div class="showcase">
+      <article class="project">
+        <a class="photo-link photo-field" href="assets/portfolio/rota-regional-hd.jpg"><img src="assets/portfolio/rota-regional-hd.jpg" alt="Veículo de atendimento em uma rota regional, próximo a uma travessia" loading="lazy" decoding="async"></a>
+        <div><h3>Apoio de campo em projetos regionais</h3><p>Coordenação de operações e logística de campo em 38 municípios (BA, MG e ES) ao longo de 665 km de linhas de transmissão de 500 kV, liderando a articulação institucional (B2G) junto a prefeituras e órgãos locais, a gestão de protocolos regulatórios socioambientais (EIA/RIMA) e o planejamento de rotas complexas em áreas rurais.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link photo-network" href="assets/portfolio/infraestrutura-hd.jpg"><img src="assets/portfolio/infraestrutura-hd.jpg" alt="Ilustração de infraestrutura de telecomunicações com torre e equipamentos" loading="lazy" decoding="async"></a>
+        <div><h3>Redes, conectividade e infraestrutura</h3><p>Configuração e manutenção de equipamentos de rede e conectividade. Também atuamos como técnico de suporte em atendimentos sob demanda para empresas de telefonia da região, conforme o perfil informado nos cadastros de fornecedores.</p><small>Imagem ilustrativa gerada por IA.</small></div>
+      </article>
+      <article class="project">
+        <a class="photo-link photo-training" href="assets/portfolio/capacitacao-notebook-visivel.jpg"><img src="assets/portfolio/capacitacao-notebook-visivel.jpg" alt="Turma em atividade de capacitação com os rostos desfocados" loading="lazy" decoding="async"></a>
+        <div><h3>Treinamentos e suporte a projetos educacionais</h3><p>Capacitações presenciais em informática e suporte técnico a escolas municipais e unidades rurais.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link photo-precision" href="assets/portfolio/ultrassom-bancada-hd.jpg"><img src="assets/portfolio/ultrassom-bancada-hd.jpg" alt="Painel de controle de um equipamento de ultrassom em bancada" loading="lazy" decoding="async"></a>
+        <div><h3>Manutenção especializada e eletrônica de precisão</h3><p>Diagnóstico e manutenção em equipamentos de precisão, incluindo ultrassom.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link photo-epson" href="assets/portfolio/bancada-epson-hd.jpg"><img src="assets/portfolio/bancada-epson-hd.jpg" alt="Componentes internos de uma impressora Epson EcoTank em manutenção" loading="lazy" decoding="async"></a>
+        <div><h3>Manutenção de impressoras na rede municipal de ensino</h3><p>Diagnóstico e reparo de equipamentos de impressão em escolas, inclusive na zona rural.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link photo-board" href="assets/portfolio/reparo-placa-notebook.jpg"><img src="assets/portfolio/reparo-placa-notebook.jpg" alt="Técnico de máscara analisando uma placa lógica na bancada da Belini Informática" loading="lazy" decoding="async"></a>
+        <div><h3>Manutenção de notebooks e placas lógicas</h3><p>Diagnóstico de falhas e reparo em bancada para notebooks que apresentam problemas de funcionamento.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link" href="assets/portfolio/contabilidade-impressora.jpg"><img src="assets/portfolio/contabilidade-impressora.jpg" alt="Impressora a laser aberta na bancada durante a revisão do toner" loading="lazy" decoding="async"></a>
+        <div><h3>Atendimento a escritórios de contabilidade</h3><p>Serviços de bancada e recargas para equipamentos de impressão utilizados na rotina contábil.</p></div>
+      </article>
+      <article class="project">
+        <a class="photo-link" href="assets/portfolio/consultoria-ambiental-impressao.jpg"><img src="assets/portfolio/consultoria-ambiental-impressao.jpg" alt="Relatórios técnicos impressos com mapas e fotografias de paisagens" loading="lazy" decoding="async"></a>
+        <div><h3>Impressão técnica para consultorias ambientais</h3><p>Produção de materiais técnicos em papel couchê para projetos corporativos.</p></div>
+      </article>
     </div>
+  </div></section>
 
-    <!-- Botão de Voltar ao Topo -->
-    <a href="#" data-target="html" class="scroll-to-target scroll-to-top" aria-label="Voltar ao topo"><i class="icon-right-arrow"></i></a>
+  <section class="section wrap" id="metodo">
+    <p class="index"><span>04</span> Método</p><h2>Como funciona o atendimento</h2>
+    <ol class="method">
+      <li><span>01</span><h3>Diagnóstico</h3><p>Verificamos os sintomas e identificamos o equipamento ou a etapa afetada.</p></li>
+      <li><span>02</span><h3>Proposta e planejamento</h3><p>Apresentamos os serviços previstos, o prazo estimado e as condições de atendimento.</p></li>
+      <li><span>03</span><h3>Execução</h3><p>Executamos o combinado e verificamos o funcionamento antes da entrega.</p></li>
+      <li><span>04</span><h3>Suporte e evolução</h3><p>Orientamos o uso e acompanhamos os próximos passos conforme o atendimento contratado.</p></li>
+    </ol>
+  </section>
 
-    <!-- Carregador dos Módulos ES de Micro Frontends via Import Maps -->
-    <script type="module">
-        import '@shared/shell';
-        import '@mfe/header';
-        import '@mfe/hero';
-        import '@mfe/about';
-        import '@mfe/services';
-        import '@mfe/contact';
-        import '@mfe/footer';
-    </script>
+  <section class="section soft" id="empresa"><div class="wrap company">
+    <div><p class="index"><span>05</span> A empresa</p><h2>Belini Informática</h2></div>
+    <div><h3>Experiência técnica do responsável</h3><p>Mais de 10 anos de experiência prática em TI. Atua com diagnóstico e manutenção de computadores e notebooks, configuração de redes e conectividade, suporte em telecomunicações e consultoria de TI, incluindo backup e recuperação de dados.</p><p>Graduado em Análise e Desenvolvimento de Sistemas pela Estácio, com formação em Redes e Manutenção pela Microlins. Também tem experiência em coordenação de equipes e logística de atendimento em campo.</p></div>
+  </div></section>
 
-    <!-- Scripts de Terceiros Compartilhados -->
-    <script src="shared/vendors/jquery/jquery-3.6.0.min.js"></script>
-    <script src="shared/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="shared/vendors/jarallax/jarallax.min.js"></script>
-    <script src="shared/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
-    <script src="shared/vendors/jquery-appear/jquery.appear.min.js"></script>
-    <script src="shared/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
-    <script src="shared/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
-    <script src="shared/vendors/jquery-validate/jquery.validate.min.js"></script>
-    <script src="shared/vendors/nouislider/nouislider.min.js"></script>
-    <script src="shared/vendors/odometer/odometer.min.js"></script>
-    <script src="shared/vendors/swiper/swiper.min.js"></script>
-    <script src="shared/vendors/tiny-slider/tiny-slider.min.js"></script>
-    <script src="shared/vendors/wnumb/wNumb.min.js"></script>
-    <script src="shared/vendors/wow/wow.js"></script>
-    <script src="shared/vendors/isotope/isotope.js"></script>
-    <script src="shared/vendors/countdown/countdown.min.js"></script>
-    <script src="shared/vendors/owl-carousel/owl.carousel.min.js"></script>
-    <script src="shared/vendors/bxslider/jquery.bxslider.min.js"></script>
-    <script src="shared/vendors/bootstrap-select/js/bootstrap-select.min.js"></script>
-    <script src="shared/vendors/vegas/vegas.min.js"></script>
-    <script src="shared/vendors/jquery-ui/jquery-ui.js"></script>
-    <script src="shared/vendors/timepicker/timePicker.js"></script>
-    <script src="shared/vendors/circleType/jquery.circleType.js"></script>
-    <script src="shared/vendors/circleType/jquery.lettering.min.js"></script>
-    <script src="shared/vendors/nice-select/jquery.nice-select.min.js"></script>
+  <section class="section wrap faq" id="faq">
+    <p class="index"><span>06</span> FAQ</p><h2>Dúvidas frequentes</h2>
+    <details><summary>O que devo informar no primeiro contato?</summary><p>Informe o modelo do equipamento, descreva a falha e diga se há uma operação parada ou um prazo a cumprir.</p></details>
+    <details><summary>O que ajuda a cotar uma impressão?</summary><p>Envie o arquivo, a quantidade, o formato, o papel e o acabamento. Se houver capa e miolo com especificações diferentes, informe cada um.</p></details>
+    <details><summary>Como enviar uma solicitação de fornecimento?</summary><p>Compartilhe a lista de itens, as especificações, o local de entrega e o prazo para resposta.</p></details>
+    <details><summary>Que serviços vocês fazem em impressoras Epson EcoTank?</summary><p>Diagnosticamos falhas de impressão e papel e avaliamos a necessidade de limpeza, troca de almofadas, reset de contadores, troca de cabos ou cabeça de impressão e atualização de firmware.</p></details>
+    <details><summary>Vocês fazem recarga de toner HP e Brother?</summary><p>Sim. Informe o modelo da impressora ou o código do toner para verificarmos a compatibilidade e a condição do cartucho.</p></details>
+    <details><summary>Quando o atendimento pode ser remoto?</summary><p>Falhas de configuração ou software podem ser avaliadas à distância quando o computador está ligado e conectado. Problemas físicos podem exigir bancada ou visita. O técnico indica a ferramenta na <a href="#remoto">seção de acesso remoto</a>.</p></details>
+    <details><summary>Como funciona o suporte para redes e empresas de telefonia?</summary><p>Atuamos na configuração e manutenção de equipamentos de rede e como técnico de suporte em demandas de empresas de telefonia da região. Informe o local, o equipamento, o sintoma e a janela de atendimento.</p></details>
+    <details><summary>Vocês atendem escolas rurais e outras operações em campo?</summary><p>Sim. Para programar o deslocamento, informe o município, o ponto de atendimento, as condições de acesso e o prazo.</p></details>
+    <details><summary>Como solicitar uma avaliação de equipamento de ultrassom?</summary><p>Informe o fabricante, o modelo e o comportamento observado. A avaliação técnica define o escopo do atendimento e a viabilidade do reparo.</p></details>
+    <details><summary>Vocês atendem empresas por contrato e emitem NFS-e?</summary><p>Sim. Trabalhamos com suporte mensal ou avulso e emitimos NFS-e. Para cotar um contrato, informe os locais, os equipamentos e o tipo de suporte de que sua equipe precisa.</p></details>
+  </section>
 
-    <!-- Lógica Principal do Tema (JS) -->
-    <script src="shared/js/fixnix.js"></script>
+  <section class="section soft" id="briefing"><div class="wrap two briefing">
+    <div><p class="index"><span>07</span> Briefing rápido</p><h2>Conte o que você precisa em 3 passos</h2><p>Você pode editar a mensagem antes de abrir o WhatsApp.</p><a href="https://wa.me/5575983582791">Prefiro conversar direto no WhatsApp</a></div>
+    <form id="briefing-form">
+      <label for="perfil"><span>01</span> Perfil</label>
+      <select id="perfil" name="perfil" required><option value="">Selecione seu perfil</option><option>Pessoa física</option><option>Empresa (B2B)</option><option>Órgão público (B2G)</option></select>
+      <label for="etapa"><span>02</span> Etapa ou urgência</label>
+      <select id="etapa" name="etapa" required><option value="">Selecione a situação</option><option>Operação parada ou atendimento urgente</option><option>Diagnóstico ou manutenção programada</option><option>Projeto, suporte recorrente ou cotação</option><option>Fornecimento ou licitação com prazo</option></select>
+      <label for="resumo"><span>03</span> Resumo <small>(opcional)</small></label>
+      <textarea id="resumo" name="resumo" rows="3" maxlength="700" placeholder="Descreva o equipamento, o serviço ou o prazo. Não inclua senhas ou dados pessoais."></textarea>
+      <button class="button" type="submit">Revisar mensagem</button>
+      <div class="review" id="revisao" hidden>
+        <label for="mensagem">Mensagem para revisar e editar</label>
+        <textarea id="mensagem" rows="7" maxlength="1000"></textarea>
+        <button class="button" id="enviar" type="button">Abrir WhatsApp com a mensagem</button>
+      </div>
+    </form>
+  </div></section>
+</main>
+
+<footer class="section dark" id="contato"><div class="wrap two contact">
+  <div><p class="index"><span>08</span> Localização e atendimento</p><h2>Belini Informática</h2><address>R. Emídio Ramos - Areia de Cima, Ubaíra - BA, 45310-000.</address>
+    <p><strong>Segunda a sexta</strong><br>8h às 12h e 14h às 18h<br><strong>Sábado</strong><br>8h às 12h</p>
+    <div class="actions"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000" target="_blank" rel="noopener">Traçar rota no Google Maps</a><a class="button secondary" href="https://wa.me/5575983582791">WhatsApp (75) 98358-2791</a></div>
+  </div>
+  <div class="contact-services">
+    <iframe class="contact-map" title="Mapa da Belini Informática em Ubaíra" src="https://maps.google.com/maps?q=Belini%20Inform%C3%A1tica%2C%20R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <h3>Contato comercial</h3>
+    <ul>
+      <li><a href="tel:+5575983582791">Ligar para (75) 98358-2791</a></li>
+      <li><a href="mailto:techbelini@gmail.com">TECHBELINI@GMAIL.COM</a></li>
+      <li><a href="https://www.instagram.com/belini.info/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@belini.info" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="#remoto">Acesso remoto</a></li>
+    </ul>
+  </div>
+</div>
+<div class="wrap footer-closing">
+  <p><strong>CNPJ</strong> 43.519.940/0001-02</p>
+  <p><strong>Provérbios 16:3:</strong> Consagra ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.</p>
+</div>
+</footer>
+
+<dialog id="foto" aria-labelledby="foto-titulo">
+  <div class="dialog-bar"><h2 id="foto-titulo">Foto ampliada</h2><form method="dialog"><button class="button secondary">Fechar</button></form></div>
+  <img alt=""><a class="asset-link" target="_blank" rel="noopener">Abrir arquivo da foto</a>
+</dialog>
 </body>
-
 </html>
