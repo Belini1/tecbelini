@@ -1,0 +1,176 @@
+/* Componentes: botões, painéis, trilho, galeria, listas, formulário e diálogo. */
+
+/* ---------- Botões ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: .75rem 1.4rem;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  background: var(--red);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+.button:hover { background: var(--red-hover); border-color: var(--red-hover); }
+.button:active { transform: scale(0.97); }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+.button--sm { min-height: 44px; padding: .5rem 1rem; font-size: .95rem; }
+.button--ghost { background: #0b0a0966; border-color: #f2ede466; color: var(--text); }
+.button--ghost:hover { background: #f2ede414; border-color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ---------- Painéis do roteiro ---------- */
+.panel {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border: 1px solid #f2ede41f;
+  border-radius: calc(var(--radius) + 4px);
+  background: #0b0a09c7;
+  box-shadow: 0 30px 60px -30px #000;
+}
+.panel h2 { margin-bottom: 1rem; }
+.panel p { color: #d8d2c7; }
+.more { margin-top: 1.25rem; }
+.more summary { cursor: pointer; font-weight: 650; color: var(--hot); }
+.more ul { margin: .75rem 0 0; padding-left: 1.2rem; color: #d8d2c7; }
+.more li + li { margin-top: .35rem; }
+
+/* Trilho lateral com as etapas */
+.rail {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .35rem;
+}
+.rail button {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: .7rem;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.rail button::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: width 300ms var(--ease-out), background-color 200ms ease;
+}
+.rail button span { opacity: 0; translate: 4px 0; transition: opacity 200ms ease, translate 300ms var(--ease-out); }
+.rail button.is-active { color: var(--text); }
+.rail button.is-active::before { width: 36px; background: var(--hot); }
+.rail button.is-active span,
+.rail button:hover span,
+.rail button:focus-visible span { opacity: 1; translate: none; }
+
+.scroll-cue {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-cue span { position: relative; width: 1px; height: 36px; overflow: hidden; background: var(--line); }
+.scroll-cue span::after { content: ""; position: absolute; inset: 0; background: var(--hot); }
+
+/* ---------- Acesso remoto ---------- */
+.tool { display: grid; gap: .8rem; align-content: start; padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.tool .button { justify-self: start; }
+.tutorial { font-size: .92rem; }
+.tutorial summary { cursor: pointer; padding-block: .45rem; color: var(--muted); }
+.tutorial summary:hover { color: var(--text); }
+.tutorial a { color: var(--hot); }
+.tutorial .player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-block: .5rem; border: 0; border-radius: var(--radius); }
+
+/* ---------- Manifesto: palavras que acendem ---------- */
+.mega-line .w { opacity: .14; transition: opacity 350ms ease, color 350ms ease; }
+.mega-line .w.lit { opacity: 1; }
+.mega-line .w.hot { color: var(--hot); }
+
+/* Galeria: veja fx.css */
+
+/* ---------- Parte clara ---------- */
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 850;
+  font-stretch: 120%;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--red-ink);
+}
+.steps h3 { margin-bottom: .4rem; }
+.steps p { font-size: .98rem; color: var(--ink-muted); }
+
+.faq-list { border-top: 2px solid var(--ink); }
+.faq-list details { border-bottom: 1px solid var(--paper-line); }
+.faq-list summary { cursor: pointer; padding: 1.2rem 0; font-size: 1.1rem; font-weight: 650; transition: color 150ms ease; }
+.faq-list summary::marker { color: var(--red-ink); }
+.faq-list summary:hover { color: var(--red-ink); }
+.faq-list details p { padding: 0 0 1.3rem 1.1rem; color: var(--ink-muted); }
+.faq-list details a { color: var(--red-ink); }
+
+.form { display: grid; gap: .5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--card); }
+.form label { font-weight: 650; font-size: .95rem; }
+.form .optional { font-weight: 400; color: var(--ink-muted); }
+.form select,
+.form textarea { width: 100%; min-height: 48px; margin-bottom: .75rem; padding: .7rem .85rem; border: 1px solid #b6ae9e; border-radius: var(--radius); background: #fff; color: var(--ink); }
+.form select:focus,
+.form textarea:focus { outline: 2px solid var(--red-ink); outline-offset: 0; border-color: var(--red-ink); }
+.form textarea::placeholder { color: #8a8478; }
+.form > .button, .review .button { justify-self: start; }
+.review { display: grid; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--paper-line); }
+
+/* ---------- Rodapé ---------- */
+.mega-phone {
+  display: inline-block;
+  font-size: clamp(1.5rem, 5.8vw, 6.4rem);
+  white-space: nowrap;
+  font-weight: 850;
+  font-stretch: 105%;
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-decoration: none;
+  background: linear-gradient(var(--hot), var(--hot)) 0 100% / 0 3px no-repeat;
+  transition: background-size 400ms var(--ease-out), color 200ms ease;
+}
+.mega-phone:hover { color: var(--hot); background-size: 100% 3px; }
+.contact-list { padding: 0; list-style: none; }
+.contact-list li { border-bottom: 1px solid var(--line); }
+.contact-list a { display: block; padding: .75rem 0; text-decoration: none; overflow-wrap: anywhere; transition: color 150ms ease; }
+.contact-list a:hover { color: var(--hot); }
+.map { display: block; width: 100%; height: 100%; min-height: 20rem; border: 0; border-radius: var(--radius); filter: grayscale(.6) contrast(1.05); }
+
+/* ---------- Diálogo da foto ---------- */
+dialog { max-width: min(1100px, calc(100% - 1rem)); max-height: calc(100dvh - 1rem); padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); color: var(--text); }
+dialog::backdrop { background: #0b0a09ee; }
+.dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dialog-bar h2 { font-size: 1rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; }
+dialog img { width: auto; max-width: 100%; max-height: 74dvh; margin: .85rem auto; object-fit: contain; }
+.asset-link { font-size: .9rem; color: var(--hot); }

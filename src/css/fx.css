@@ -1,0 +1,215 @@
+/*
+ * Galeria em mosaico + efeitos das seções.
+ * Estados ocultos só existem com .js e sem .reduce; o motor está em src/js/modules/fx.js.
+ */
+
+/* =========================================================
+   Títulos que sobem de uma máscara, palavra por palavra
+   ========================================================= */
+.sw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
+.si { display: inline-block; transition: transform 950ms var(--ease-out); transition-delay: calc(var(--i, 0) * 55ms); }
+.js:not(.reduce) [data-split]:not(.in) .si { transform: translateY(108%) rotate(3deg); }
+
+/* =========================================================
+   Galeria: destaque + mosaico com colunas em parallax
+   ========================================================= */
+.works { position: relative; padding-block: clamp(5rem, 11vw, 9rem); background: var(--bg); overflow: clip; }
+.works-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+.photo-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ar, 4 / 3);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: zoom-in;
+}
+.photo-link:focus-visible { outline-offset: -3px; }
+/* A foto é maior que o quadro para poder deslizar dentro dele (parallax). */
+.photo-link img {
+  position: absolute;
+  left: 0;
+  top: -8%;
+  width: 100%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+}
+.photo-network img { object-position: center 37%; }
+.photo-training img { object-position: center 43%; }
+.photo-precision img { object-position: center 62%; }
+.photo-board img { object-position: 57% center; }
+
+.tile figcaption { padding-top: 1rem; }
+.tile h3 { margin-bottom: .4rem; font-size: 1.15rem; }
+.tile p { font-size: .95rem; color: var(--muted); }
+.tile small { display: block; margin-top: .45rem; font-size: .8rem; font-style: italic; color: var(--muted); }
+
+.tile--feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: clamp(3rem, 7vw, 6rem); }
+.tile--feature .photo-link img { top: -14%; height: 128%; }
+.tile--feature figcaption { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem clamp(1.5rem, 5vw, 4rem); padding-top: 1.5rem; }
+.tile--feature h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; font-stretch: 110%; letter-spacing: -.02em; line-height: 1.05; }
+
+.drift { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.drift-col { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); will-change: transform; }
+.drift-col--mid { margin-top: clamp(4rem, 14vw, 12rem); }
+
+/* Revelação: cortina de baixo para cima + foto assentando. */
+.js:not(.reduce) .tile .photo-link {
+  clip-path: inset(100% 0 0 0 round var(--radius));
+  transition: clip-path 1200ms var(--ease-in-out);
+}
+.js:not(.reduce) .tile.in .photo-link { clip-path: inset(0 0 0 0 round var(--radius)); }
+.js:not(.reduce) .tile .photo-link img { scale: 1.3; transition: scale 1600ms var(--ease-out); }
+.js:not(.reduce) .tile.in .photo-link img { scale: 1; }
+.js:not(.reduce) .tile figcaption { opacity: 0; transform: translateY(18px); transition: opacity 600ms ease 350ms, transform 800ms var(--ease-out) 350ms; }
+.js:not(.reduce) .tile.in figcaption { opacity: 1; transform: none; }
+
+/* Linha vermelha que cresce sob o título ao passar o mouse. */
+.tile h3 { background: linear-gradient(var(--hot), var(--hot)) 0 100% / 0 2px no-repeat; padding-bottom: .2rem; transition: background-size 450ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover h3 { background-size: 100% 2px; }
+  .js:not(.reduce) .tile.in .photo-link:hover img { scale: 1.06; transition-duration: 700ms; }
+  .photo-link::after {
+    content: "Ampliar";
+    position: absolute;
+    right: .75rem;
+    bottom: .75rem;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    background: #0b0a09cc;
+    color: var(--text);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 200ms ease, transform 300ms var(--ease-out);
+  }
+  .photo-link:hover::after { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .drift { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drift-col { display: contents; }
+  .drift-col--mid { margin-top: 0; }
+  .tile--feature figcaption { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .drift { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+}
+
+/* =========================================================
+   Acesso remoto e FAQ: cartões que tombam em 3D ao entrar
+   ========================================================= */
+.js [data-reveal="cards"]:not(.in) { opacity: 1; transform: none; }
+.js:not(.reduce) [data-reveal="cards"] { perspective: 1000px; }
+.js:not(.reduce) [data-reveal="cards"] > * {
+  transform-origin: 50% 0;
+  transition: opacity 600ms ease, transform 900ms var(--ease-out);
+}
+.js:not(.reduce) [data-reveal="cards"]:not(.in) > * { opacity: 0; transform: rotateX(-28deg) translateY(36px); }
+.js:not(.reduce) [data-reveal="cards"] > :nth-child(2) { transition-delay: 70ms; }
+.js:not(.reduce) [data-reveal="cards"] > :nth-child(3) { transition-delay: 120ms; }
+.js:not(.reduce) [data-reveal="cards"] > :nth-child(4) { transition-delay: 160ms; }
+.js:not(.reduce) [data-reveal="cards"] > :nth-child(n + 5) { transition-delay: 190ms; }
+
+/* Inclinação seguindo o mouse (o JS escreve o transform depois da entrada). */
+[data-tilt].is-tilting { transition: transform 450ms var(--ease-out), border-color 200ms ease; }
+.tool { position: relative; overflow: hidden; }
+.tool::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, -40%), #ff4b3e22, transparent 70%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.tool.is-tilting::before { opacity: 1; }
+.tool.is-tilting { border-color: #ff4b3e55; }
+
+/* =========================================================
+   Método: números de contorno que se preenchem
+   ========================================================= */
+.steps li::before {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--red-ink);
+  transition: color 500ms ease;
+}
+.steps li { transition: opacity 600ms ease, transform 800ms var(--ease-out); }
+.js:not(.reduce) .steps li:not(.is-on) { opacity: .35; transform: translateY(18px); }
+.steps li.is-on::before,
+.reduce .steps li::before,
+html:not(.js) .steps li::before { color: var(--red-ink); }
+
+/* =========================================================
+   Empresa: nome gigante que se enche de tinta com a rolagem
+   ========================================================= */
+.fill-title {
+  max-width: none;
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.8rem, 9vw, 8.6rem);
+  line-height: .92;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  background: linear-gradient(90deg, var(--ink) var(--fill, 0%), transparent var(--fill, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.reduce .fill-title,
+html:not(.js) .fill-title { --fill: 100%; }
+.company-text { columns: 2 22rem; column-gap: clamp(2rem, 5vw, 4rem); }
+.company-text p { break-inside: avoid; }
+
+/* =========================================================
+   FAQ: abertura suave (navegadores que suportam ::details-content)
+   ========================================================= */
+.faq-list details { interpolate-size: allow-keywords; }
+.faq-list details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 450ms var(--ease-out), content-visibility 450ms allow-discrete;
+}
+.faq-list details[open]::details-content { block-size: auto; }
+.faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "";
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat;
+  transition: rotate 350ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+}
+.faq-list details[open] summary::after { rotate: 135deg; border-color: var(--red-ink); color: var(--red-ink); }
+.faq-list details p { padding-left: 0; padding-right: 3rem; }
+
+/* =========================================================
+   Briefing: luz que corre pela borda enquanto se preenche
+   ========================================================= */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.form {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--ang), var(--paper-line) 0 55%, var(--red-ink) 75%, #ff8a5c 85%, var(--paper-line) 100%) border-box;
+}
+.js:not(.reduce) .form:focus-within { animation: spinBorder 3.2s linear infinite; }
+@keyframes spinBorder { to { --ang: 360deg; } }
+
+/* =========================================================
+   Rodapé: número que sobe letra por letra e ondula no hover
+   ========================================================= */
+.mega-phone[data-chars] { background: none; }
+.cw { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.ch { display: inline-block; transition: transform 800ms var(--ease-out), color 200ms ease; transition-delay: calc(var(--i, 0) * 22ms); }
+.js:not(.reduce) [data-chars]:not(.in) .ch { transform: translateY(110%); }
+@media (hover: hover) and (pointer: fine) {
+  .js:not(.reduce) [data-chars].in:hover .ch { transform: translateY(-12%); color: var(--hot); transition-duration: 350ms; transition-delay: calc(var(--i, 0) * 14ms); }
+}

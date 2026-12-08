@@ -1,0 +1,7 @@
+spiaggia_di_mondello_512.hdr
+  Origem: Poly Haven — "Spiaggia di Mondello", autor Andreas Mischok
+  https://polyhaven.com/a/spiaggia_di_mondello
+  Licença: CC0 1.0 (domínio público; uso comercial livre, sem atribuição obrigatória) — https://polyhaven.com/license
+  Arquivo baixado: spiaggia_di_mondello_1k.hdr (1024×512), MD5 999d56c0ca639ea58f1d795aaa6b39d3 (confere com a API do Poly Haven)
+  Otimização: reduzido a 512×256 (média 2×2 em ponto flutuante) com ferramentas/reduzir-hdri.mjs → 512 KB.
+  No tour: pico do sol limitado a 24 (o sol é a luz direcional da cena), meia-precisão, mistura com o céu procedural.

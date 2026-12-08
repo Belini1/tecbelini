@@ -1,0 +1,56 @@
+/*
+ * Movimento. A cena 3D e a rolagem fazem o espetáculo; a interface segue as
+ * regras de Emil Kowalski: ease-out forte, uma entrada por bloco, cascata curta
+ * e não uniforme, nada de cursor personalizado. Veja DESIGN.md.
+ */
+
+/* ---------- Troca de etapas no roteiro 3D ---------- */
+.js:not(.reduce) .beat .b-item {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition: opacity 450ms ease, transform 650ms var(--ease-out), filter 450ms ease;
+}
+.js:not(.reduce) .beat.is-active .b-item { opacity: 1; transform: none; filter: none; }
+.js:not(.reduce) .beat.is-active .b-item:nth-child(2) { transition-delay: 60ms; }
+.js:not(.reduce) .beat.is-active .b-item:nth-child(3) { transition-delay: 110ms; }
+.js:not(.reduce) .beat.is-active .b-item:nth-child(n + 4) { transition-delay: 140ms; }
+
+/* O painel entra junto com o texto (uma entrada por contêiner). */
+.js:not(.reduce) .beat .panel { opacity: 0; transform: translateY(16px) scale(.98); transition: opacity 400ms ease, transform 600ms var(--ease-out); }
+.js:not(.reduce) .beat.is-active .panel { opacity: 1; transform: none; }
+
+/* Título da abertura: entrada única ao carregar. */
+.js:not(.reduce) .beat--hero.is-active h1 { animation: heroIn 1100ms var(--ease-out) both 200ms; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
+/* Indicador de rolagem: um traço que desce em loop (decorativo, lento). */
+.scroll-cue span::after { animation: cue 2.4s var(--ease-in-out) infinite; }
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ---------- Blocos que entram ao rolar ---------- */
+.js [data-reveal]:not(.in) { opacity: 0; transform: translateY(14px); }
+.js [data-reveal] { transition: opacity 600ms ease, transform 700ms var(--ease-out); }
+
+/* ---------- Diálogo ---------- */
+dialog[open] { animation: dialogIn 220ms var(--ease-out); }
+@keyframes dialogIn { from { opacity: 0; transform: scale(0.96); } }
+
+/* ---------- Hovers (só mouse) ---------- */
+/* (zoom das fotos no hover: ver fx.css) */
+
+/* ---------- Movimento reduzido: só opacidade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-cue span::after { animation: none; }
+  .js [data-reveal]:not(.in) { transform: none; }
+  .button:active, .photo-link:hover img { transform: none; }
+  dialog[open] { animation: none; }
+  .mega-line .w { opacity: 1; }
+}

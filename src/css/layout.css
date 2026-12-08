@@ -1,0 +1,197 @@
+/* Layout: cabeçalho, roteiro 3D, galeria, seções claras e rodapé. */
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+/* ---------- Cabeçalho ---------- */
+.header {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  transition: background-color 250ms ease, border-color 250ms ease;
+  border-bottom: 1px solid transparent;
+}
+.header.is-scrolled { background: #0b0a09e6; border-bottom-color: var(--line); }
+.header-bar { position: relative; display: flex; align-items: center; gap: 1.5rem; min-height: var(--header); }
+.brand { display: inline-flex; align-items: center; font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
+.brand strong { font-weight: 800; font-stretch: 115%; letter-spacing: -.02em; }
+.brand-chip {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: .6rem;
+  border: 2px solid var(--hot);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 10px var(--hot);
+}
+#navegacao { display: flex; gap: 1.6rem; margin-left: auto; }
+#navegacao a { font-size: .95rem; color: var(--muted); text-decoration: none; transition: color 150ms ease; }
+#navegacao a:hover { color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: .6rem; }
+.menu {
+  display: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 600;
+}
+
+/* ---------- Roteiro 3D ---------- */
+.story { position: relative; background: var(--bg); }
+.story-anchor { position: absolute; left: 0; top: calc((100% - 100vh) * .25); }
+.story-stage { position: relative; }
+.story-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+.has-3d .story-canvas { opacity: 1; }
+.story-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #0b0a09cc 0, transparent 22%),
+    linear-gradient(0deg, #0b0a09f2 0, #0b0a0999 30%, transparent 60%);
+}
+
+/* Sem 3D (sem WebGL ou antes de carregar): foto real como pano de fundo. */
+.story:not(.has-3d) .story-stage {
+  background:
+    linear-gradient(0deg, #0b0a09 0, #0b0a09b3 55%, #0b0a0966 100%),
+    url("../../assets/portfolio/reparo-placa-notebook.jpg") center / cover no-repeat;
+}
+
+/* Layout simples (sem JS ou com movimento reduzido): blocos empilhados. */
+.beats { position: relative; }
+.beat { padding: calc(var(--header) + 2rem) var(--gutter) 3rem; }
+.beat--hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.panel { max-width: 34rem; }
+.rail, .scroll-cue { display: none; }
+
+/* Layout com roteiro (JS ativo e movimento permitido): palco preso na tela. */
+.js:not(.reduce) .story { height: 500vh; }
+.js:not(.reduce) .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.js:not(.reduce) .beats { position: absolute; inset: 0; }
+.js:not(.reduce) .beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--header) + 2rem) var(--gutter) clamp(2.5rem, 7vh, 5rem);
+  pointer-events: none;
+}
+.js:not(.reduce) .beat.is-active { pointer-events: auto; }
+.js:not(.reduce) .beat--right { align-items: flex-end; justify-content: center; padding-right: max(var(--gutter), 6.5rem); }
+.js:not(.reduce) .beat--left { align-items: flex-start; justify-content: center; }
+.js:not(.reduce) .rail,
+.js:not(.reduce) .scroll-cue { display: flex; }
+
+.beat--hero h1 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: #d8d2c7; max-width: 34ch; }
+
+/* ---------- Acesso remoto ---------- */
+.remote { padding-block: clamp(3rem, 7vw, 5rem); border-block: 1px solid var(--line); background: var(--bg-2); }
+.remote-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.remote h2 { margin-bottom: 1rem; }
+.remote p { color: var(--muted); }
+.remote-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+/* ---------- Manifesto ---------- */
+.manifesto { padding-block: clamp(6rem, 16vw, 12rem); }
+.mega-line { font-size: clamp(2.6rem, 8vw, 7.5rem); max-width: 16ch; }
+.manifesto-text { margin-top: clamp(1.5rem, 4vw, 3rem); margin-left: auto; max-width: 44ch; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--muted); }
+
+/* Galeria: veja fx.css */
+
+/* ---------- Parte clara ---------- */
+.light {
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  --line: var(--paper-line);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+.section { padding-block: clamp(4rem, 9vw, 7rem); }
+.section--rule { border-top: 1px solid var(--paper-line); }
+.section--tint { background: var(--paper-2); }
+.section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+.steps-wrap { position: relative; }
+.steps-line { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--paper-line); }
+.steps-line span { display: block; height: 100%; background: var(--red-ink); transform-origin: 0 50%; transform: scaleX(0); }
+.no-scrub .steps-line span { transform: none; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: 1.5rem 0 0; list-style: none; counter-reset: step; }
+
+.company-text h3 { margin-bottom: .75rem; column-span: all; }
+.company-text p { color: var(--ink-muted); }
+
+.faq { max-width: 860px; }
+
+.briefing { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.briefing h2 { margin-bottom: 1rem; }
+.briefing p { color: var(--ink-muted); }
+
+/* ---------- Rodapé ---------- */
+.footer { padding-top: clamp(4.5rem, 10vw, 8rem); background: var(--bg); }
+.footer-title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+.contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.contact address { font-style: normal; margin-bottom: 1rem; }
+.contact p { color: var(--muted); }
+.contact strong { color: var(--text); }
+.contact-title { margin: 2.5rem 0 .5rem; }
+.footer-closing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+  color: var(--muted);
+}
+.footer-closing strong { color: var(--text); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .menu:not([hidden]) { display: inline-block; }
+  .header-bar { flex-wrap: wrap; gap: .75rem; }
+  .header-actions { margin-left: auto; }
+  #navegacao { order: 3; width: 100%; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding-bottom: .75rem; }
+  .js #navegacao {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    flex-direction: column;
+    gap: 0;
+    padding: .5rem var(--gutter) 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .js #navegacao a { padding: .8rem 0; font-size: 1.1rem; color: var(--text); }
+  .js .header-bar:has(.menu[aria-expanded="false"]) #navegacao { display: none; }
+
+  .remote-grid, .briefing, .contact { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js:not(.reduce) .beat--right,
+  .js:not(.reduce) .beat--left { align-items: stretch; justify-content: flex-end; padding-right: var(--gutter); }
+  .js:not(.reduce) .rail { display: none; }
+}
+
+@media (max-width: 600px) {
+  .remote-tools { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .actions .button { flex: 1 1 100%; }
+  .brand { font-size: .98rem; }
+  .footer .mega-phone { white-space: normal; font-size: 2.3rem; }
+  .brand-rest { display: none; }
+  .header-actions .button--sm { padding-inline: .85rem; }
+}

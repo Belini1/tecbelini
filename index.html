@@ -5,187 +5,441 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belini Informática | Suporte, redes e infraestrutura de TI em Ubaíra</title>
 <meta name="description" content="Suporte remoto e presencial em Ubaíra, redes corporativas, manutenção especializada, contratos B2B e fornecimento para órgãos públicos.">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
-<script src="tutorials.js" defer></script>
-<script src="cursor.js" defer></script>
+<meta name="theme-color" content="#0b0a09">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("reduce");
+  // Abertura: uma vez por sessão (ou forçada com ?splash), nunca com movimento reduzido
+  // nem quando a pessoa chega por um link para uma seção.
+  var seen = false;
+  try { seen = sessionStorage.getItem("belini-splash") === "1"; } catch (e) {}
+  var force = /[?&]splash\b/.test(location.search);
+  if (!root.classList.contains("reduce") && (force || (!seen && !location.hash))) {
+    root.classList.add("splashing");
+    setTimeout(function () { root.classList.remove("splashing"); }, 8000);
+  }
+  // Segurança: se o JS principal não rodar, volta ao layout simples.
+  setTimeout(function () {
+    if (!root.classList.contains("ready")) root.classList.remove("js");
+  }, 3000);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="src/css/tokens.css">
+<link rel="stylesheet" href="src/css/base.css">
+<link rel="stylesheet" href="src/css/layout.css">
+<link rel="stylesheet" href="src/css/components.css">
+<link rel="stylesheet" href="src/css/motion.css">
+<link rel="stylesheet" href="src/css/fx.css">
+<link rel="stylesheet" href="src/css/splash.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="src/js/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<!-- Abertura: a placa "liga" enquanto a cena 3D carrega. Clique ou tecla pula. -->
+<div class="splash" aria-hidden="true">
+  <div class="splash-art">
+    <svg class="splash-board" viewBox="0 0 600 600" fill="none">
+      <defs>
+        <radialGradient id="sp-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ff4b3e" stop-opacity=".9"/>
+          <stop offset=".45" stop-color="#ff4b3e" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#ff4b3e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sp-glow" cx="300" cy="300" r="210" fill="url(#sp-core)"/>
+      <g class="sp-traces">
+        <path pathLength="1" style="--d:0ms"   d="M-10 150H150L190 190V262H232"/>
+        <path pathLength="1" style="--d:90ms"  d="M-10 300H232"/>
+        <path pathLength="1" style="--d:40ms"  d="M-10 470H140L180 430V338H232"/>
+        <path pathLength="1" style="--d:130ms" d="M610 110H470L410 170V262H368"/>
+        <path pathLength="1" style="--d:20ms"  d="M610 300H368"/>
+        <path pathLength="1" style="--d:170ms" d="M610 500H450L400 450V338H368"/>
+        <path pathLength="1" style="--d:60ms"  d="M120 -10V100L210 190H262V232"/>
+        <path pathLength="1" style="--d:150ms" d="M300 -10V232"/>
+        <path pathLength="1" style="--d:110ms" d="M480 -10V120L400 200H338V232"/>
+        <path pathLength="1" style="--d:200ms" d="M90 610V500L200 390H262V368"/>
+        <path pathLength="1" style="--d:70ms"  d="M300 610V368"/>
+        <path pathLength="1" style="--d:120ms" d="M520 610V480L420 380H338V368"/>
+      </g>
+      <g class="sp-pulses">
+        <path pathLength="1" style="--d:0ms"   d="M-10 150H150L190 190V262H232"/>
+        <path pathLength="1" style="--d:420ms" d="M-10 300H232"/>
+        <path pathLength="1" style="--d:180ms" d="M-10 470H140L180 430V338H232"/>
+        <path pathLength="1" style="--d:600ms" d="M610 110H470L410 170V262H368"/>
+        <path pathLength="1" style="--d:90ms"  d="M610 300H368"/>
+        <path pathLength="1" style="--d:510ms" d="M610 500H450L400 450V338H368"/>
+        <path pathLength="1" style="--d:300ms" d="M120 -10V100L210 190H262V232"/>
+        <path pathLength="1" style="--d:700ms" d="M300 -10V232"/>
+        <path pathLength="1" style="--d:240ms" d="M480 -10V120L400 200H338V232"/>
+        <path pathLength="1" style="--d:560ms" d="M90 610V500L200 390H262V368"/>
+        <path pathLength="1" style="--d:350ms" d="M300 610V368"/>
+        <path pathLength="1" style="--d:640ms" d="M520 610V480L420 380H338V368"/>
+      </g>
+      <g class="sp-vias">
+        <circle cx="150" cy="150" r="5"/><circle cx="140" cy="470" r="5"/><circle cx="470" cy="110" r="5"/>
+        <circle cx="450" cy="500" r="5"/><circle cx="120" cy="100" r="5"/><circle cx="480" cy="120" r="5"/>
+        <circle cx="90" cy="500" r="5"/><circle cx="520" cy="480" r="5"/>
+      </g>
+      <g class="sp-chip">
+        <rect class="sp-chip-body" pathLength="1" x="236" y="236" width="128" height="128" rx="10"/>
+        <rect class="sp-chip-lid" x="254" y="254" width="92" height="92" rx="6"/>
+        <path class="sp-chip-mark" d="M286 278h20a12 12 0 0 1 0 24h-20zM286 302h24a12 12 0 0 1 0 24h-24zM286 278v48"/>
+      </g>
+    </svg>
+  </div>
+  <div class="splash-copy">
+    <p class="splash-word"><span>B</span><span>E</span><span>L</span><span>I</span><span>N</span><span>I</span></p>
+    <p class="splash-sub">Informática · Ubaíra-BA</p>
+    <div class="splash-bar"><span></span></div>
+    <p class="splash-status">Energizando a placa…</p>
+  </div>
+  <p class="splash-skip">Clique para pular</p>
+</div>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
 <header class="header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#inicio"><strong>Belini</strong><span>Informática</span></a>
-    <button class="menu" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+  <div class="wrap header-bar">
+    <a class="brand" href="#inicio" aria-label="Belini Informática, início"><span class="brand-chip" aria-hidden="true"></span><strong>Belini</strong><span class="brand-rest">&nbsp;Informática</span></a>
     <nav id="navegacao" aria-label="Menu principal">
-      <a href="#solucoes">Soluções</a><a href="#remoto">Acesso remoto</a><a href="#projetos">Projetos</a><a href="#empresa">Empresa</a><a href="#contato">Contato</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Trabalhos</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
     </nav>
-    <a class="button header-cta" href="#briefing">Solicitar atendimento</a>
+    <div class="header-actions">
+      <a class="button button--sm" href="https://wa.me/5575983582791">WhatsApp</a>
+      <button class="menu" type="button" aria-controls="navegacao" aria-expanded="false" hidden>Menu</button>
+    </div>
   </div>
 </header>
-<main id="inicio" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-inner">
-      <p class="index"><span>00</span> Ubaíra · Vale do Jiquiriçá</p>
-      <h1 id="hero-title">Suporte técnico e infraestrutura de TI em Ubaíra.</h1>
-      <p>Atendimento remoto, presencial e em campo para empresas, escolas e órgãos públicos.</p>
-      <div class="actions"><a class="button" href="#briefing">Solicitar atendimento</a><a class="button secondary" href="#remoto">Já estou em atendimento</a></div>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- Roteiro em 3D: abertura + quatro serviços -->
+  <section class="story" id="inicio" aria-label="Apresentação e serviços">
+    <span class="story-anchor" id="servicos" aria-hidden="true"></span>
+    <div class="story-stage">
+      <canvas class="story-canvas" aria-hidden="true"></canvas>
+      <div class="story-shade" aria-hidden="true"></div>
+
+      <div class="beats">
+        <div class="beat beat--hero is-active" data-beat="0">
+          <p class="kicker b-item">Ubaíra · Vale do Jiquiriçá</p>
+          <h1 class="b-item">Suporte técnico e infraestrutura de TI em&nbsp;Ubaíra.</h1>
+          <div class="hero-foot b-item">
+            <p class="lead">Atendimento remoto, presencial e em campo para empresas, escolas e órgãos públicos.</p>
+            <div class="actions">
+              <a class="button" href="#briefing">Solicitar atendimento</a>
+              <a class="button button--ghost" href="#remoto">Já estou em atendimento</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="beat beat--right" data-beat="1">
+          <div class="panel">
+            <p class="kicker b-item">Serviços de TI e impressão</p>
+            <h2 class="b-item">Manutenção e suporte técnico</h2>
+            <p class="b-item">Diagnóstico e reparo de desktops, notebooks e impressoras corporativas. Recarga e manutenção de toners HP e Brother e refis de tinta.</p>
+            <details class="more b-item">
+              <summary>Serviços para Epson EcoTank</summary>
+              <ul>
+                <li>Troca de esponjas ou almofadas de tinta e reset de contadores.</li>
+                <li>Troca do kit de cabos do carro de impressão e da cabeça de impressão.</li>
+                <li>Higienização, lubrificação de engrenagens e atualização de firmware.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="beat beat--left" data-beat="2">
+          <div class="panel">
+            <p class="kicker b-item">Serviços de TI e impressão</p>
+            <h2 class="b-item">Contratos B2B e fornecimento B2G</h2>
+            <p class="b-item">Suporte mensal ou avulso e fornecimento para empresas, escritórios e órgãos públicos, incluindo escolas rurais. Emissão de NFS-e e histórico de atestados de capacidade técnica.</p>
+          </div>
+        </article>
+
+        <article class="beat beat--right" data-beat="3">
+          <div class="panel">
+            <p class="kicker b-item">Serviços de TI e impressão</p>
+            <h2 class="b-item">Redes, conectividade e infraestrutura</h2>
+            <p class="b-item">Projetos de conectividade, redes estruturadas e configuração e manutenção de equipamentos de rede. Atendimento em campo com logística de rotas regionais.</p>
+          </div>
+        </article>
+
+        <article class="beat beat--left" data-beat="4">
+          <div class="panel">
+            <p class="kicker b-item">Serviços de TI e impressão</p>
+            <h2 class="b-item">Impressão profissional sob demanda</h2>
+            <p class="b-item">Impressão sob demanda de materiais gráficos e técnicos em papel couchê, com capas e miolos em gramaturas especiais.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav class="rail" aria-label="Etapas da apresentação">
+        <button type="button" data-go="0" class="is-active"><span>Início</span></button>
+        <button type="button" data-go="1"><span>Manutenção</span></button>
+        <button type="button" data-go="2"><span>Contratos</span></button>
+        <button type="button" data-go="3"><span>Redes</span></button>
+        <button type="button" data-go="4"><span>Impressão</span></button>
+      </nav>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Role para explorar</p>
     </div>
   </section>
 
-  <section class="section wrap manifesto" id="manifesto">
-    <div><p class="index"><span>01</span> Manifesto</p><h2>Continuidade para quem depende da TI.</h2></div>
-    <p>Um computador indisponível, uma rede instável ou uma impressora parada afetam o trabalho da equipe. Priorizamos os serviços conforme o impacto na operação.</p>
+  <!-- Acesso remoto -->
+  <section class="remote" id="remoto" aria-labelledby="remote-title">
+    <div class="wrap remote-grid">
+      <div>
+        <h2 id="remote-title" data-split>Acesso remoto</h2>
+        <p data-reveal>Solicite atendimento pelo WhatsApp. Quando o técnico orientar, abra a ferramenta indicada abaixo.</p>
+      </div>
+      <div class="remote-tools" data-reveal="cards">
+        <article class="tool" data-tilt>
+          <h3>RustDesk</h3>
+          <a class="button button--sm" href="https://rustdesk.com/" target="_blank" rel="noopener">Baixar RustDesk</a>
+          <details class="tutorial" data-video="PrnzIpKP0rU" data-start="60">
+            <summary>Se não conseguiu baixar, clica aqui que te mostro como</summary>
+            <div class="player"></div>
+            <a href="https://www.youtube.com/watch?v=PrnzIpKP0rU&amp;t=60s" target="_blank" rel="noopener">Assistir no YouTube</a>
+          </details>
+        </article>
+        <article class="tool" data-tilt>
+          <h3>Chrome Remote Desktop</h3>
+          <a class="button button--sm" href="https://remotedesktop.google.com/support" target="_blank" rel="noopener">Abrir suporte do Chrome</a>
+          <details class="tutorial" data-video="PZ927Q7FSVo" data-start="0">
+            <summary>Se não conseguiu baixar, clica aqui que te mostro como</summary>
+            <div class="player"></div>
+            <a href="https://www.youtube.com/watch?v=PZ927Q7FSVo" target="_blank" rel="noopener">Assistir no YouTube</a>
+          </details>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section class="section soft" id="solucoes"><div class="wrap">
-    <p class="index"><span>02</span> Soluções</p>
-    <h2>Serviços de TI e impressão</h2>
-    <section class="remote" id="remoto" aria-labelledby="remote-title">
-      <h3 id="remote-title">Acesso remoto</h3><p>Solicite atendimento pelo WhatsApp. Quando o técnico orientar, abra a ferramenta indicada abaixo.</p>
-      <div class="two remote-tools">
-        <article><h4>RustDesk</h4><a class="button" href="https://rustdesk.com/" target="_blank" rel="noopener">Baixar RustDesk</a><details class="tutorial" data-video="PrnzIpKP0rU" data-start="60"><summary>Se não conseguiu baixar, clica aqui que te mostro como</summary><div class="player"></div><a href="https://www.youtube.com/watch?v=PrnzIpKP0rU&amp;t=60s" target="_blank" rel="noopener">Assistir no YouTube</a></details></article>
-        <article><h4>Chrome Remote Desktop</h4><a class="button" href="https://remotedesktop.google.com/support" target="_blank" rel="noopener">Abrir suporte do Chrome</a><details class="tutorial" data-video="PZ927Q7FSVo" data-start="0"><summary>Se não conseguiu baixar, clica aqui que te mostro como</summary><div class="player"></div><a href="https://www.youtube.com/watch?v=PZ927Q7FSVo" target="_blank" rel="noopener">Assistir no YouTube</a></details></article>
+  <!-- Manifesto: as palavras acendem com a leitura -->
+  <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+    <div class="wrap">
+      <h2 id="manifesto-title" class="mega-line" data-words>Continuidade para quem depende da TI.</h2>
+      <p class="manifesto-text" data-reveal>Um computador indisponível, uma rede instável ou uma impressora parada afetam o trabalho da equipe. Priorizamos os serviços conforme o impacto na operação.</p>
+    </div>
+  </section>
+
+  <!-- Trabalhos: destaque + mosaico em três colunas que deslizam em velocidades diferentes -->
+  <section class="works" id="projetos" aria-labelledby="projetos-title">
+    <div class="wrap">
+      <header class="works-head">
+        <p class="kicker" data-reveal>Projetos e entregas</p>
+        <h2 id="projetos-title" data-split>Trabalhos realizados</h2>
+      </header>
+
+      <figure class="tile tile--feature">
+        <a class="photo-link" href="assets/portfolio/rota-regional-hd.jpg" style="--ar:21/9"><img src="assets/portfolio/rota-regional-hd.jpg" alt="Veículo de atendimento em uma rota regional, próximo a uma travessia" loading="lazy" decoding="async" width="2048" height="924" data-parallax=".09"></a>
+        <figcaption>
+          <h3>Apoio de campo em projetos regionais</h3>
+          <p>Coordenação de operações e logística de campo em 38 municípios (BA, MG e ES) ao longo de 665 km de linhas de transmissão de 500 kV, liderando a articulação institucional (B2G) junto a prefeituras e órgãos locais, a gestão de protocolos regulatórios socioambientais (EIA/RIMA) e o planejamento de rotas complexas em áreas rurais.</p>
+        </figcaption>
+      </figure>
+
+      <div class="drift">
+        <div class="drift-col" data-drift="0">
+          <figure class="tile">
+            <a class="photo-link photo-network" href="assets/portfolio/infraestrutura-hd.jpg" style="--ar:3/4"><img src="assets/portfolio/infraestrutura-hd.jpg" alt="Ilustração de infraestrutura de telecomunicações com torre e equipamentos" loading="lazy" decoding="async" width="1024" height="1536" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Redes, conectividade e infraestrutura</h3>
+              <p>Configuração e manutenção de equipamentos de rede e conectividade. Também atuamos como técnico de suporte em atendimentos sob demanda para empresas de telefonia da região, conforme o perfil informado nos cadastros de fornecedores.</p>
+              <small>Imagem ilustrativa gerada por IA.</small>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <a class="photo-link " href="assets/portfolio/contabilidade-impressora.jpg" style="--ar:1/1"><img src="assets/portfolio/contabilidade-impressora.jpg" alt="Impressora a laser aberta na bancada durante a revisão do toner" loading="lazy" decoding="async" width="1050" height="1050" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Atendimento a escritórios de contabilidade</h3>
+              <p>Serviços de bancada e recargas para equipamentos de impressão utilizados na rotina contábil.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="drift-col drift-col--mid" data-drift="-0.16">
+          <figure class="tile">
+            <a class="photo-link photo-precision" href="assets/portfolio/ultrassom-bancada-hd.jpg" style="--ar:1/1"><img src="assets/portfolio/ultrassom-bancada-hd.jpg" alt="Painel de controle de um equipamento de ultrassom em bancada" loading="lazy" decoding="async" width="1080" height="1094" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Manutenção especializada e eletrônica de precisão</h3>
+              <p>Diagnóstico e manutenção em equipamentos de precisão, incluindo ultrassom.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <a class="photo-link " href="assets/portfolio/bancada-epson-hd.jpg" style="--ar:4/5"><img src="assets/portfolio/bancada-epson-hd.jpg" alt="Componentes internos de uma impressora Epson EcoTank em manutenção" loading="lazy" decoding="async" width="1536" height="2048" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Manutenção de impressoras na rede municipal de ensino</h3>
+              <p>Diagnóstico e reparo de equipamentos de impressão em escolas, inclusive na zona rural.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <a class="photo-link " href="assets/portfolio/consultoria-ambiental-impressao.jpg" style="--ar:1/1"><img src="assets/portfolio/consultoria-ambiental-impressao.jpg" alt="Relatórios técnicos impressos com mapas e fotografias de paisagens" loading="lazy" decoding="async" width="1050" height="1050" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Impressão técnica para consultorias ambientais</h3>
+              <p>Produção de materiais técnicos em papel couchê para projetos corporativos.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="drift-col" data-drift="0.08">
+          <figure class="tile">
+            <a class="photo-link photo-training" href="assets/portfolio/capacitacao-notebook-visivel.jpg" style="--ar:4/3"><img src="assets/portfolio/capacitacao-notebook-visivel.jpg" alt="Turma em atividade de capacitação com os rostos desfocados" loading="lazy" decoding="async" width="2048" height="924" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Treinamentos e suporte a projetos educacionais</h3>
+              <p>Capacitações presenciais em informática e suporte técnico a escolas municipais e unidades rurais.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <a class="photo-link photo-board" href="assets/portfolio/reparo-placa-notebook.jpg" style="--ar:4/5"><img src="assets/portfolio/reparo-placa-notebook.jpg" alt="Técnico de máscara analisando uma placa lógica na bancada da Belini Informática" loading="lazy" decoding="async" width="1920" height="810" data-parallax=".05"></a>
+            <figcaption>
+              <h3>Manutenção de notebooks e placas lógicas</h3>
+              <p>Diagnóstico de falhas e reparo em bancada para notebooks que apresentam problemas de funcionamento.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parte clara: método, empresa, dúvidas e briefing -->
+  <div class="light">
+    <section class="section" id="metodo" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-reveal>Método</p>
+          <h2 id="metodo-title" data-split>Como funciona o atendimento</h2>
+        </header>
+        <div class="steps-wrap">
+          <div class="steps-line" aria-hidden="true"><span></span></div>
+          <ol class="steps">
+            <li><h3>Diagnóstico</h3><p>Verificamos os sintomas e identificamos o equipamento ou a etapa afetada.</p></li>
+            <li><h3>Proposta e planejamento</h3><p>Apresentamos os serviços previstos, o prazo estimado e as condições de atendimento.</p></li>
+            <li><h3>Execução</h3><p>Executamos o combinado e verificamos o funcionamento antes da entrega.</p></li>
+            <li><h3>Suporte e evolução</h3><p>Orientamos o uso e acompanhamos os próximos passos conforme o atendimento contratado.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
-    <div class="two solution-grid">
-      <article>
-        <h3>Manutenção e suporte técnico</h3>
-        <p>Diagnóstico e reparo de desktops, notebooks e impressoras corporativas. Recarga e manutenção de toners HP e Brother e refis de tinta.</p>
-        <details><summary>Serviços para Epson EcoTank</summary>
-          <ul>
-            <li>Troca de esponjas ou almofadas de tinta e reset de contadores.</li>
-            <li>Troca do kit de cabos do carro de impressão e da cabeça de impressão.</li>
-            <li>Higienização, lubrificação de engrenagens e atualização de firmware.</li>
-          </ul>
-        </details>
-      </article>
-      <article>
-        <h3>Contratos B2B e fornecimento B2G</h3>
-        <p>Suporte mensal ou avulso e fornecimento para empresas, escritórios e órgãos públicos, incluindo escolas rurais. Emissão de NFS-e e histórico de atestados de capacidade técnica.</p>
-      </article>
-      <article>
-        <h3>Redes, conectividade e infraestrutura</h3>
-        <p>Projetos de conectividade, redes estruturadas e configuração e manutenção de equipamentos de rede. Atendimento em campo com logística de rotas regionais.</p>
-      </article>
-      <article>
-        <h3>Impressão profissional sob demanda</h3>
-        <p>Impressão sob demanda de materiais gráficos e técnicos em papel couchê, com capas e miolos em gramaturas especiais.</p>
-      </article>
-    </div>
-  </div></section>
 
-  <section class="section dark" id="projetos"><div class="wrap">
-    <p class="index"><span>03</span> Projetos e entregas</p><h2>Trabalhos realizados</h2>
-    <div class="showcase">
-      <article class="project">
-        <a class="photo-link photo-field" href="assets/portfolio/rota-regional-hd.jpg"><img src="assets/portfolio/rota-regional-hd.jpg" alt="Veículo de atendimento em uma rota regional, próximo a uma travessia" loading="lazy" decoding="async"></a>
-        <div><h3>Apoio de campo em projetos regionais</h3><p>Coordenação de operações e logística de campo em 38 municípios (BA, MG e ES) ao longo de 665 km de linhas de transmissão de 500 kV, liderando a articulação institucional (B2G) junto a prefeituras e órgãos locais, a gestão de protocolos regulatórios socioambientais (EIA/RIMA) e o planejamento de rotas complexas em áreas rurais.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link photo-network" href="assets/portfolio/infraestrutura-hd.jpg"><img src="assets/portfolio/infraestrutura-hd.jpg" alt="Ilustração de infraestrutura de telecomunicações com torre e equipamentos" loading="lazy" decoding="async"></a>
-        <div><h3>Redes, conectividade e infraestrutura</h3><p>Configuração e manutenção de equipamentos de rede e conectividade. Também atuamos como técnico de suporte em atendimentos sob demanda para empresas de telefonia da região, conforme o perfil informado nos cadastros de fornecedores.</p><small>Imagem ilustrativa gerada por IA.</small></div>
-      </article>
-      <article class="project">
-        <a class="photo-link photo-training" href="assets/portfolio/capacitacao-notebook-visivel.jpg"><img src="assets/portfolio/capacitacao-notebook-visivel.jpg" alt="Turma em atividade de capacitação com os rostos desfocados" loading="lazy" decoding="async"></a>
-        <div><h3>Treinamentos e suporte a projetos educacionais</h3><p>Capacitações presenciais em informática e suporte técnico a escolas municipais e unidades rurais.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link photo-precision" href="assets/portfolio/ultrassom-bancada-hd.jpg"><img src="assets/portfolio/ultrassom-bancada-hd.jpg" alt="Painel de controle de um equipamento de ultrassom em bancada" loading="lazy" decoding="async"></a>
-        <div><h3>Manutenção especializada e eletrônica de precisão</h3><p>Diagnóstico e manutenção em equipamentos de precisão, incluindo ultrassom.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link photo-epson" href="assets/portfolio/bancada-epson-hd.jpg"><img src="assets/portfolio/bancada-epson-hd.jpg" alt="Componentes internos de uma impressora Epson EcoTank em manutenção" loading="lazy" decoding="async"></a>
-        <div><h3>Manutenção de impressoras na rede municipal de ensino</h3><p>Diagnóstico e reparo de equipamentos de impressão em escolas, inclusive na zona rural.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link photo-board" href="assets/portfolio/reparo-placa-notebook.jpg"><img src="assets/portfolio/reparo-placa-notebook.jpg" alt="Técnico de máscara analisando uma placa lógica na bancada da Belini Informática" loading="lazy" decoding="async"></a>
-        <div><h3>Manutenção de notebooks e placas lógicas</h3><p>Diagnóstico de falhas e reparo em bancada para notebooks que apresentam problemas de funcionamento.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link" href="assets/portfolio/contabilidade-impressora.jpg"><img src="assets/portfolio/contabilidade-impressora.jpg" alt="Impressora a laser aberta na bancada durante a revisão do toner" loading="lazy" decoding="async"></a>
-        <div><h3>Atendimento a escritórios de contabilidade</h3><p>Serviços de bancada e recargas para equipamentos de impressão utilizados na rotina contábil.</p></div>
-      </article>
-      <article class="project">
-        <a class="photo-link" href="assets/portfolio/consultoria-ambiental-impressao.jpg"><img src="assets/portfolio/consultoria-ambiental-impressao.jpg" alt="Relatórios técnicos impressos com mapas e fotografias de paisagens" loading="lazy" decoding="async"></a>
-        <div><h3>Impressão técnica para consultorias ambientais</h3><p>Produção de materiais técnicos em papel couchê para projetos corporativos.</p></div>
-      </article>
-    </div>
-  </div></section>
-
-  <section class="section wrap" id="metodo">
-    <p class="index"><span>04</span> Método</p><h2>Como funciona o atendimento</h2>
-    <ol class="method">
-      <li><span>01</span><h3>Diagnóstico</h3><p>Verificamos os sintomas e identificamos o equipamento ou a etapa afetada.</p></li>
-      <li><span>02</span><h3>Proposta e planejamento</h3><p>Apresentamos os serviços previstos, o prazo estimado e as condições de atendimento.</p></li>
-      <li><span>03</span><h3>Execução</h3><p>Executamos o combinado e verificamos o funcionamento antes da entrega.</p></li>
-      <li><span>04</span><h3>Suporte e evolução</h3><p>Orientamos o uso e acompanhamos os próximos passos conforme o atendimento contratado.</p></li>
-    </ol>
-  </section>
-
-  <section class="section soft" id="empresa"><div class="wrap company">
-    <div><p class="index"><span>05</span> A empresa</p><h2>Belini Informática</h2></div>
-    <div><h3>Experiência técnica do responsável</h3><p>Mais de 10 anos de experiência prática em TI. Atua com diagnóstico e manutenção de computadores e notebooks, configuração de redes e conectividade, suporte em telecomunicações e consultoria de TI, incluindo backup e recuperação de dados.</p><p>Graduado em Análise e Desenvolvimento de Sistemas pela Estácio, com formação em Redes e Manutenção pela Microlins. Também tem experiência em coordenação de equipes e logística de atendimento em campo.</p></div>
-  </div></section>
-
-  <section class="section wrap faq" id="faq">
-    <p class="index"><span>06</span> FAQ</p><h2>Dúvidas frequentes</h2>
-    <details><summary>O que devo informar no primeiro contato?</summary><p>Informe o modelo do equipamento, descreva a falha e diga se há uma operação parada ou um prazo a cumprir.</p></details>
-    <details><summary>O que ajuda a cotar uma impressão?</summary><p>Envie o arquivo, a quantidade, o formato, o papel e o acabamento. Se houver capa e miolo com especificações diferentes, informe cada um.</p></details>
-    <details><summary>Como enviar uma solicitação de fornecimento?</summary><p>Compartilhe a lista de itens, as especificações, o local de entrega e o prazo para resposta.</p></details>
-    <details><summary>Que serviços vocês fazem em impressoras Epson EcoTank?</summary><p>Diagnosticamos falhas de impressão e papel e avaliamos a necessidade de limpeza, troca de almofadas, reset de contadores, troca de cabos ou cabeça de impressão e atualização de firmware.</p></details>
-    <details><summary>Vocês fazem recarga de toner HP e Brother?</summary><p>Sim. Informe o modelo da impressora ou o código do toner para verificarmos a compatibilidade e a condição do cartucho.</p></details>
-    <details><summary>Quando o atendimento pode ser remoto?</summary><p>Falhas de configuração ou software podem ser avaliadas à distância quando o computador está ligado e conectado. Problemas físicos podem exigir bancada ou visita. O técnico indica a ferramenta na <a href="#remoto">seção de acesso remoto</a>.</p></details>
-    <details><summary>Como funciona o suporte para redes e empresas de telefonia?</summary><p>Atuamos na configuração e manutenção de equipamentos de rede e como técnico de suporte em demandas de empresas de telefonia da região. Informe o local, o equipamento, o sintoma e a janela de atendimento.</p></details>
-    <details><summary>Vocês atendem escolas rurais e outras operações em campo?</summary><p>Sim. Para programar o deslocamento, informe o município, o ponto de atendimento, as condições de acesso e o prazo.</p></details>
-    <details><summary>Como solicitar uma avaliação de equipamento de ultrassom?</summary><p>Informe o fabricante, o modelo e o comportamento observado. A avaliação técnica define o escopo do atendimento e a viabilidade do reparo.</p></details>
-    <details><summary>Vocês atendem empresas por contrato e emitem NFS-e?</summary><p>Sim. Trabalhamos com suporte mensal ou avulso e emitimos NFS-e. Para cotar um contrato, informe os locais, os equipamentos e o tipo de suporte de que sua equipe precisa.</p></details>
-  </section>
-
-  <section class="section soft" id="briefing"><div class="wrap two briefing">
-    <div><p class="index"><span>07</span> Briefing rápido</p><h2>Conte o que você precisa em 3 passos</h2><p>Você pode editar a mensagem antes de abrir o WhatsApp.</p><a href="https://wa.me/5575983582791">Prefiro conversar direto no WhatsApp</a></div>
-    <form id="briefing-form">
-      <label for="perfil"><span>01</span> Perfil</label>
-      <select id="perfil" name="perfil" required><option value="">Selecione seu perfil</option><option>Pessoa física</option><option>Empresa (B2B)</option><option>Órgão público (B2G)</option></select>
-      <label for="etapa"><span>02</span> Etapa ou urgência</label>
-      <select id="etapa" name="etapa" required><option value="">Selecione a situação</option><option>Operação parada ou atendimento urgente</option><option>Diagnóstico ou manutenção programada</option><option>Projeto, suporte recorrente ou cotação</option><option>Fornecimento ou licitação com prazo</option></select>
-      <label for="resumo"><span>03</span> Resumo <small>(opcional)</small></label>
-      <textarea id="resumo" name="resumo" rows="3" maxlength="700" placeholder="Descreva o equipamento, o serviço ou o prazo. Não inclua senhas ou dados pessoais."></textarea>
-      <button class="button" type="submit">Revisar mensagem</button>
-      <div class="review" id="revisao" hidden>
-        <label for="mensagem">Mensagem para revisar e editar</label>
-        <textarea id="mensagem" rows="7" maxlength="1000"></textarea>
-        <button class="button" id="enviar" type="button">Abrir WhatsApp com a mensagem</button>
+    <section class="section section--rule" id="empresa" aria-labelledby="empresa-title">
+      <div class="wrap company">
+        <p class="kicker" data-reveal>A empresa</p>
+        <h2 id="empresa-title" class="fill-title" data-fill>Belini Informática</h2>
+        <div class="company-text" data-reveal>
+          <h3>Experiência técnica do responsável</h3>
+          <p>Mais de 10 anos de experiência prática em TI. Atua com diagnóstico e manutenção de computadores e notebooks, configuração de redes e conectividade, suporte em telecomunicações e consultoria de TI, incluindo backup e recuperação de dados.</p>
+          <p>Graduado em Análise e Desenvolvimento de Sistemas pela Estácio, com formação em Redes e Manutenção pela Microlins. Também tem experiência em coordenação de equipes e logística de atendimento em campo.</p>
+        </div>
       </div>
-    </form>
-  </div></section>
+    </section>
+
+    <section class="section section--rule" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <header class="section-head">
+          <p class="kicker" data-reveal>FAQ</p>
+          <h2 id="faq-title" data-split>Dúvidas frequentes</h2>
+        </header>
+        <div class="faq-list" data-reveal="cards">
+          <details><summary>O que devo informar no primeiro contato?</summary><p>Informe o modelo do equipamento, descreva a falha e diga se há uma operação parada ou um prazo a cumprir.</p></details>
+          <details><summary>O que ajuda a cotar uma impressão?</summary><p>Envie o arquivo, a quantidade, o formato, o papel e o acabamento. Se houver capa e miolo com especificações diferentes, informe cada um.</p></details>
+          <details><summary>Como enviar uma solicitação de fornecimento?</summary><p>Compartilhe a lista de itens, as especificações, o local de entrega e o prazo para resposta.</p></details>
+          <details><summary>Que serviços vocês fazem em impressoras Epson EcoTank?</summary><p>Diagnosticamos falhas de impressão e papel e avaliamos a necessidade de limpeza, troca de almofadas, reset de contadores, troca de cabos ou cabeça de impressão e atualização de firmware.</p></details>
+          <details><summary>Vocês fazem recarga de toner HP e Brother?</summary><p>Sim. Informe o modelo da impressora ou o código do toner para verificarmos a compatibilidade e a condição do cartucho.</p></details>
+          <details><summary>Quando o atendimento pode ser remoto?</summary><p>Falhas de configuração ou software podem ser avaliadas à distância quando o computador está ligado e conectado. Problemas físicos podem exigir bancada ou visita. O técnico indica a ferramenta na <a href="#remoto">seção de acesso remoto</a>.</p></details>
+          <details><summary>Como funciona o suporte para redes e empresas de telefonia?</summary><p>Atuamos na configuração e manutenção de equipamentos de rede e como técnico de suporte em demandas de empresas de telefonia da região. Informe o local, o equipamento, o sintoma e a janela de atendimento.</p></details>
+          <details><summary>Vocês atendem escolas rurais e outras operações em campo?</summary><p>Sim. Para programar o deslocamento, informe o município, o ponto de atendimento, as condições de acesso e o prazo.</p></details>
+          <details><summary>Como solicitar uma avaliação de equipamento de ultrassom?</summary><p>Informe o fabricante, o modelo e o comportamento observado. A avaliação técnica define o escopo do atendimento e a viabilidade do reparo.</p></details>
+          <details><summary>Vocês atendem empresas por contrato e emitem NFS-e?</summary><p>Sim. Trabalhamos com suporte mensal ou avulso e emitimos NFS-e. Para cotar um contrato, informe os locais, os equipamentos e o tipo de suporte de que sua equipe precisa.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap briefing">
+        <div>
+          <p class="kicker" data-reveal>Briefing rápido</p>
+          <h2 id="briefing-title" data-split>Conte o que você precisa em 3 passos</h2>
+          <p data-reveal>Você pode editar a mensagem antes de abrir o WhatsApp.</p>
+          <p data-reveal><a class="link" href="https://wa.me/5575983582791">Prefiro conversar direto no WhatsApp</a></p>
+        </div>
+        <form id="briefing-form" class="form" data-reveal>
+          <label for="perfil">1. Perfil</label>
+          <select id="perfil" name="perfil" required>
+            <option value="">Selecione seu perfil</option>
+            <option>Pessoa física</option>
+            <option>Empresa (B2B)</option>
+            <option>Órgão público (B2G)</option>
+          </select>
+          <label for="etapa">2. Etapa ou urgência</label>
+          <select id="etapa" name="etapa" required>
+            <option value="">Selecione a situação</option>
+            <option>Operação parada ou atendimento urgente</option>
+            <option>Diagnóstico ou manutenção programada</option>
+            <option>Projeto, suporte recorrente ou cotação</option>
+            <option>Fornecimento ou licitação com prazo</option>
+          </select>
+          <label for="resumo">3. Resumo <span class="optional">(opcional)</span></label>
+          <textarea id="resumo" name="resumo" rows="3" maxlength="700" placeholder="Descreva o equipamento, o serviço ou o prazo. Não inclua senhas ou dados pessoais."></textarea>
+          <button class="button" type="submit">Revisar mensagem</button>
+          <div class="review" id="revisao" hidden>
+            <label for="mensagem">Mensagem para revisar e editar</label>
+            <textarea id="mensagem" rows="7" maxlength="1000"></textarea>
+            <button class="button" id="enviar" type="button">Abrir WhatsApp com a mensagem</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer class="section dark" id="contato"><div class="wrap two contact">
-  <div><p class="index"><span>08</span> Localização e atendimento</p><h2>Belini Informática</h2><address>R. Emídio Ramos - Areia de Cima, Ubaíra - BA, 45310-000.</address>
-    <p><strong>Segunda a sexta</strong><br>8h às 12h e 14h às 18h<br><strong>Sábado</strong><br>8h às 12h</p>
-    <div class="actions"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000" target="_blank" rel="noopener">Traçar rota no Google Maps</a><a class="button secondary" href="https://wa.me/5575983582791">WhatsApp (75) 98358-2791</a></div>
+<!-- Contato -->
+<footer class="footer" id="contato" aria-labelledby="contato-title">
+  <div class="wrap">
+    <p class="kicker">Localização e atendimento</p>
+    <h2 id="contato-title" class="footer-title">Belini Informática</h2>
+    <a class="mega-phone" href="https://wa.me/5575983582791" data-chars>WhatsApp (75) 98358-2791</a>
   </div>
-  <div class="contact-services">
-    <iframe class="contact-map" title="Mapa da Belini Informática em Ubaíra" src="https://maps.google.com/maps?q=Belini%20Inform%C3%A1tica%2C%20R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <h3>Contato comercial</h3>
-    <ul>
-      <li><a href="tel:+5575983582791">Ligar para (75) 98358-2791</a></li>
-      <li><a href="mailto:techbelini@gmail.com">TECHBELINI@GMAIL.COM</a></li>
-      <li><a href="https://www.instagram.com/belini.info/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@belini.info" target="_blank" rel="noopener">TikTok</a></li>
-      <li><a href="#remoto">Acesso remoto</a></li>
-    </ul>
+  <div class="wrap contact">
+    <div>
+      <address>R. Emídio Ramos - Areia de Cima, Ubaíra - BA, 45310-000.</address>
+      <p><strong>Segunda a sexta</strong><br>8h às 12h e 14h às 18h<br><strong>Sábado</strong><br>8h às 12h</p>
+      <div class="actions">
+        <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000" target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+      </div>
+      <h3 class="contact-title">Contato comercial</h3>
+      <ul class="contact-list">
+        <li><a href="tel:+5575983582791">Ligar para (75) 98358-2791</a></li>
+        <li><a href="mailto:techbelini@gmail.com">TECHBELINI@GMAIL.COM</a></li>
+        <li><a href="https://www.instagram.com/belini.info/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@belini.info" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="#remoto">Acesso remoto</a></li>
+      </ul>
+    </div>
+    <iframe class="map" title="Mapa da Belini Informática em Ubaíra" src="https://maps.google.com/maps?q=Belini%20Inform%C3%A1tica%2C%20R.%20Em%C3%ADdio%20Ramos%2C%20Areia%20de%20Cima%2C%20Uba%C3%ADra%20-%20BA%2C%2045310-000&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
-</div>
-<div class="wrap footer-closing">
-  <p><strong>CNPJ</strong> 43.519.940/0001-02</p>
-  <p><strong>Provérbios 16:3:</strong> Consagra ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.</p>
-</div>
+  <div class="wrap footer-closing">
+    <p><strong>CNPJ</strong> 43.519.940/0001-02</p>
+    <p><strong>Provérbios 16:3:</strong> Consagra ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.</p>
+  </div>
 </footer>
 
 <dialog id="foto" aria-labelledby="foto-titulo">
-  <div class="dialog-bar"><h2 id="foto-titulo">Foto ampliada</h2><form method="dialog"><button class="button secondary">Fechar</button></form></div>
-  <img alt=""><a class="asset-link" target="_blank" rel="noopener">Abrir arquivo da foto</a>
+  <div class="dialog-bar">
+    <h2 id="foto-titulo">Foto ampliada</h2>
+    <form method="dialog"><button class="button button--sm button--ghost">Fechar</button></form>
+  </div>
+  <img alt="">
+  <a class="asset-link" target="_blank" rel="noopener">Abrir arquivo da foto</a>
 </dialog>
 </body>
 </html>
