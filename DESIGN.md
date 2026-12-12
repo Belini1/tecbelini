@@ -39,6 +39,9 @@ no nível do Costa Mares Experience. Duas versões anteriores foram reprovadas:
 - O espetáculo é da cena 3D e da rolagem; a interface segue Emil Kowalski:
   ease-out forte, uma entrada por bloco, cascata curta e não uniforme,
   `scale(0.97)` no `:active`, sem cursor personalizado.
-- A cena só renderiza quando está na tela e a aba está visível; bloom só em telas grandes.
+- Realismo por código (sem Blender): máscara com clearcoat, relevo das trilhas por normal map
+  gerado, pads em ouro, componentes detalhados, sombras, GTAO, foco macro (Bokeh), grão, AgX.
+- GTAO e Bokeh só em telas ≥ 900 px com mouse; resolução adaptativa mantém ~60 fps.
+- A cena só renderiza quando está na tela e a aba está visível.
 - Movimento reduzido: um quadro estático da cena, sem prender a rolagem, só opacidade.
 - Sem WebGL: foto real da bancada como fundo da abertura.

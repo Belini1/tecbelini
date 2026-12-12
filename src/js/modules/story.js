@@ -66,8 +66,10 @@ export async function initStory() {
   if (!webgl) return null;
 
   try {
+    const params = new URLSearchParams(location.search);
     const { createBoard } = await import("../scene/board.js");
-    const high = matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+    const q = params.get("q"); // ?q=high|low força a qualidade (útil para testar)
+    const high = q ? q === "high" : matchMedia("(min-width: 900px) and (pointer: fine)").matches;
     board = createBoard(canvas, { quality: high ? "high" : "low" });
     board.setProgress(progress());
     story.classList.add("has-3d");
